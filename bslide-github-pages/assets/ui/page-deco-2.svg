@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" fill="none">
+  <!-- Lớp nổi phía trước của trang trí đầu trang: quả cầu xanh bóng và ngôi sao 4 cánh (trôi lệch nhịp với page-deco.svg) -->
+  <defs>
+    <radialGradient id="ball" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(290 142) scale(34)">
+      <stop stop-color="#c4dcff"/>
+      <stop offset=".45" stop-color="#5b95ff"/>
+      <stop offset="1" stop-color="#1d55d6"/>
+    </radialGradient>
+    <filter id="soft" x="-60%" y="-40%" width="220%" height="220%">
+      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#1d4fb5" flood-opacity=".28"/>
+    </filter>
+  </defs>
+  <circle cx="296" cy="150" r="22" fill="url(#ball)" filter="url(#soft)"/>
+  <ellipse cx="288" cy="141" rx="7" ry="4.5" fill="#fff" fill-opacity=".55" transform="rotate(-30 288 141)"/>
+  <path d="M324 30c1.6 7.6 4.4 10.4 12 12-7.6 1.6-10.4 4.4-12 12-1.6-7.6-4.4-10.4-12-12 7.6-1.6 10.4-4.4 12-12z" fill="#256eed"/>
+  <path d="M138 168c.9 4.2 2.4 5.7 6.6 6.6-4.2.9-5.7 2.4-6.6 6.6-.9-4.2-2.4-5.7-6.6-6.6 4.2-.9 5.7-2.4 6.6-6.6z" fill="#7aa9ff"/>
+</svg>

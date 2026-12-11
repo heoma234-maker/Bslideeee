@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#256eed">
+  <meta name="description" content="Kho mẫu PowerPoint của Bslide. Xem trước từng slide, thanh toán bằng mã QR và nhận file nhanh.">
+  <title>Bslide · Mẫu PowerPoint đẹp, sẵn sàng thuyết trình</title>
+  <!-- Thêm lớp js, bật màn mở đầu khi mở trang chủ (tương thích cả GitHub Pages subpath /<repo>/) -->
+  <script>(function(d,l){var h=l.hash;d.documentElement.classList.add("js");try{if(!/khong-intro/.test(l.search)&&(!h||h==="#"||h==="#/")&&!sessionStorage.getItem("bsl:intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.documentElement.classList.add("intro","hero-late")}catch(e){}})(document,location)</script>
+  <link rel="icon" href="assets/brand/bslide-mark.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/brand/bslide-mark-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/brand/bslide-mark-512.png">
+  <link rel="preload" href="assets/fonts/gilroy-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/gilroy-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <script src="config.js" defer></script>
+  <script src="catalog.js" defer></script>
+  <script src="store-tools.js" defer></script>
+  <script src="storefront.js" defer></script>
+</head>
+<body>
+  <!-- Màn mở đầu: nền xanh thương hiệu kín màn hình, lưới ô vuông sáng lên rồi tắt, logo Bslide ở giữa.
+       Khi xong, màn xanh vỡ thành các ô vuông thu nhỏ dần từ giữa ra để hiện trang (storefront.js: runIntro) -->
+  <div class="intro-screen" aria-hidden="true">
+    <canvas class="intro-tiles"></canvas>
+    <div class="intro-center">
+      <div class="intro-lock">
+        <svg class="intro-mark" viewBox="0 0 100 100"><path d="M12 8H53A19.5 19.5 0 0 1 53 47H27V34H52A6.5 6.5 0 0 0 52 21H26V92H12Z"/><path d="M34 53H59A19.5 19.5 0 0 1 59 92H34V79H58A6.5 6.5 0 0 0 58 66H34Z"/></svg>
+        <img class="intro-word" src="assets/brand/bslide-wordmark-white.png" alt="" width="880" height="252">
+      </div>
+      <span class="intro-line"><i></i></span>
+    </div>
+  </div>
+
+  <a class="skip-link" href="#noi-dung">Bỏ qua menu</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a href="#/" class="logo" aria-label="Bslide · Trang chủ"><img class="logo-mark" src="assets/brand/bslide-mark.svg" alt="" width="100" height="100"><img class="logo-word" src="assets/brand/bslide-wordmark.png" alt="Bslide" width="880" height="252"></a>
+      <nav class="main-nav" id="mainNav" aria-label="Điều hướng chính">
+        <a href="#slides" data-nav="slides">Mẫu slide</a>
+        <a href="#slides?gia=mien-phi" data-nav="free">Miễn phí</a>
+        <a href="#tai-nguyen" data-nav="tai-nguyen">Tài nguyên</a>
+        <a href="#huong-dan" data-nav="huong-dan">Hướng dẫn</a>
+        <a href="#bao-gia" data-nav="bao-gia">Thiết kế theo yêu cầu</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn ring-btn search-btn" id="openSearch" aria-label="Tìm mẫu (phím /)"><svg class="icon"><use href="assets/ui/icons.svg#search"></use></svg></button>
+        <a href="#tai-khoan" class="icon-btn account-btn" data-account hidden aria-label="Mẫu của tôi" title="Mẫu của tôi"><svg class="icon"><use href="assets/ui/icons.svg#user"></use></svg></a>
+        <button type="button" class="cart-btn ring-btn" id="openCart" aria-label="Mở giỏ hàng"><svg class="icon"><use href="assets/ui/icons.svg#shopping-bag"></use></svg><span class="cart-label">Giỏ hàng</span><span class="cart-count" id="cartCount">0</span></button>
+        <button type="button" class="icon-btn nav-toggle" aria-label="Mở menu" aria-expanded="false" aria-controls="mainNav"><svg class="icon"><use href="assets/ui/icons.svg#menu"></use></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <div id="noi-dung">
+  <!-- TRANG CHỦ -->
+  <main class="page" data-page="home">
+    <!-- Dải slideshow chạy vòng, đặt đầu trang để vừa mở web là thấy slide. Ảnh đổi trong trang Quản lý, thẻ "Slideshow trang chủ" -->
+    <section class="showcase" aria-label="Mẫu slide tiêu biểu">
+      <!-- Các bảng giao diện trôi phía sau, mỗi bảng làm một thao tác thiết kế (gõ chữ, biểu đồ, Morph, đổi màu, kéo cỡ ảnh, căn hàng)
+           rồi ẩn đi và hiện lại theo vòng. Xa thì nhỏ và mờ hơn, lệch nhẹ theo chuột -->
+      <div class="sc-floats" aria-hidden="true">
+        <div class="fp" style="--x:2%;--y:58%;--w:236px;--z:1;--t:15s;--dl:-4s;--life:13s;--ld:-1s">
+          <div class="fp-in fp-type"><i class="fh"></i><i class="ty a"></i><i class="ty b"></i><i class="ty c"></i><i class="ty-btn"></i><i class="ty-pic"></i></div>
+        </div>
+        <div class="fp" style="--x:16%;--y:0%;--w:176px;--z:3;--t:19s;--dl:-9s;--life:15s;--ld:-9s">
+          <div class="fp-in fp-lay"><i class="fh"></i><span class="ly"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><b></b></span></div>
+        </div>
+        <div class="fp" style="--x:30%;--y:72%;--w:204px;--z:2;--t:17s;--dl:-2s;--life:14s;--ld:-4s">
+          <div class="fp-in fp-chart"><i class="fh"></i><i class="ch-t"></i><i class="ch-s"></i><span class="ch-bars"><i style="--a:.35;--b:.8;--d:0s"></i><i style="--a:.62;--b:.3;--d:-.7s"></i><i style="--a:.45;--b:.95;--d:-1.3s"></i><i style="--a:.72;--b:.42;--d:-1.9s"></i><i style="--a:.3;--b:.76;--d:-2.4s"></i><i style="--a:.55;--b:.9;--d:-.4s"></i></span></div>
+        </div>
+        <div class="fp" style="--x:50%;--y:-3%;--w:190px;--z:3;--t:21s;--dl:-12s;--life:16s;--ld:-12s">
+          <div class="fp-in fp-mor"><i class="fh"></i><span class="mo"><i class="mo-a"></i><i class="mo-b"></i></span><span class="mo-strip"><i></i><i></i><i></i></span></div>
+        </div>
+        <div class="fp" style="--x:59%;--y:70%;--w:220px;--z:2;--t:16s;--dl:-7s;--life:13.5s;--ld:-6s">
+          <div class="fp-in fp-pal"><i class="fh"></i><i class="pa-t"></i><i class="pa-l"></i><i class="pa-btn"></i><i class="pa-blk"></i><span class="pa-sw"><i style="--c:#256eed"></i><i style="--c:#8f7dff"></i><i style="--c:#12b3a8"></i><i style="--c:#ff8a4c"></i><b></b></span></div>
+        </div>
+        <div class="fp" style="--x:79%;--y:5%;--w:200px;--z:2;--t:18s;--dl:-5s;--life:15.5s;--ld:-2.5s">
+          <div class="fp-in fp-sel"><i class="fh"></i><i class="se-t"></i><i class="se-g"></i><i class="se-img"></i><i class="se-box"><i></i><i></i><i></i><i></i></i><svg class="se-cur" viewBox="0 0 24 24"><path d="M4 2.5l15 9.2-6.6 1.6 3.8 7.1-2.9 1.5-3.7-7.2L4 19.6z"/></svg></div>
+        </div>
+        <div class="fp" style="--x:84%;--y:57%;--w:236px;--z:1;--t:14s;--dl:-10s;--life:14.5s;--ld:-8s">
+          <div class="fp-in fp-ali"><i class="fh"></i><i class="al-g h"></i><i class="al-g v"></i><i class="al" style="--i:0;--o:-30%"></i><i class="al" style="--i:1;--o:34%"></i><i class="al" style="--i:2;--o:-14%"></i></div>
+        </div>
+      </div>
+      <div class="showcase-track" id="showcase"></div>
+      <button type="button" class="sc-ctl" id="scPause" aria-pressed="false" aria-label="Tạm dừng slideshow" title="Tạm dừng (phím mũi tên để xoay)"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-pause" d="M9 6v12M15 6v12"/><path class="ic-play" d="M9 6.5v11l9-5.5z"/></svg></button>
+    </section>
+
+    <section class="hero">
+      <!-- Nền: gradient trôi nổi và họa tiết chấm -->
+      <!-- Nền có chiều sâu: gradient trôi, mặt lưới chấm gợn sóng (canvas) và lớp chấm mờ; tất cả lệch nhẹ theo chuột -->
+      <div class="hero-bg" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="hero-pattern"></i><canvas class="hero-mesh"></canvas></div>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <!-- Biểu tượng PowerPoint (icon Microsoft 365 mới, ảnh Đạt gửi 11/12/2026: assets/ui/pptx.webp, bản nhỏ pptx-sm.webp) nổi phía trên tiêu đề, không có khung -->
+          <i class="hero-ppt" aria-hidden="true"><img src="assets/ui/pptx.webp" alt="" width="96" height="93" decoding="async" fetchpriority="high"></i>
+          <!-- Chữ "thuyết trình" có khung chọn như trong PowerPoint và con trỏ Bslide. Lặp lại: kéo góc giãn khung rồi bật về,
+               kéo nút xoay cho chữ nghiêng rồi bật về. Nhãn cỡ, góc và tên con trỏ hiện bằng CSS, không nằm trong tiêu đề -->
+          <h1 class="hero-title"><span class="ln"><span>Mẫu PowerPoint</span></span> <span class="ln accent"><span class="hl"><span class="hl-t">thuyết trình</span><i class="hsel" aria-hidden="true"><i></i><i></i><i></i><i></i><b class="hrot"></b><b class="hsz"></b></i><b class="hang" aria-hidden="true"></b><i class="hcur" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 2.5l15 9.2-6.6 1.6 3.8 7.1-2.9 1.5-3.7-7.2L4 19.6z"/></svg></i></span></span></h1>
+          <p class="hero-sub">Đa dạng mẫu Slide thuyết trình, nhanh chóng và dễ dàng chỉnh sửa.</p>
+          <div class="search-area">
+            <div class="search-halo">
+              <form class="search ring-field" id="heroSearch" role="search" autocomplete="off">
+                <svg class="icon"><use href="assets/ui/icons.svg#search"></use></svg>
+                <span class="q-wrap"><input id="heroQuery" type="search" aria-label="Tìm mẫu PowerPoint" placeholder="Tìm mẫu theo tên, môn học, chủ đề…"><span class="type-ph" aria-hidden="true"></span></span>
+                <kbd aria-hidden="true">/</kbd>
+                <button class="btn ring-btn btn-search" type="submit"><svg class="icon"><use href="assets/ui/icons.svg#search"></use></svg><span>Tìm mẫu</span></button>
+              </form>
+            </div>
+            <ul class="suggest" id="heroSuggest" role="listbox" aria-label="Gợi ý mẫu" hidden></ul>
+          </div>
+        </div>
+        <!-- Minh họa thiết kế: cửa sổ PowerPoint tự dựng slide, chuột chạy (storefront.js: layoutDemo) -->
+        <div class="hero-art" aria-hidden="true">
+          <!-- Thẻ nổi quanh cửa sổ: Morph, bảng màu, hiệu ứng, biểu đồ. Mỗi thẻ một độ sâu, lệch theo chuột và trôi nhẹ -->
+          <div class="sat sat-morph" style="--sx:-1;--sz:1.3;--sd:.95s;--fd:-2s">
+            <div class="sat-in">
+              <span class="sat-h"><i class="sat-ico"><svg viewBox="0 0 24 24"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z"/></svg></i>Morph</span>
+              <span class="sm-stage"><i class="mo-a"></i><i class="mo-b"></i></span>
+              <span class="mo-strip"><i></i><i></i><i></i></span>
+            </div>
+          </div>
+          <div class="sat sat-pal" style="--sx:1;--sz:1;--sd:1.1s;--fd:-5s">
+            <div class="sat-in">
+              <span class="sat-h"><i class="sat-ico"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><circle cx="12" cy="16" r="3"/></svg></i>Bảng màu</span>
+              <span class="sp-prev"><i class="sp-t"></i><i class="sp-btn"></i><i class="sp-blk"></i></span>
+              <span class="sp-sw"><i style="--c:#256eed"></i><i style="--c:#8f7dff"></i><i style="--c:#12b3a8"></i><i style="--c:#ff8a4c"></i><b class="sp-ring"></b></span>
+            </div>
+          </div>
+          <div class="sat sat-anim" style="--sx:1;--sz:1.5;--sd:1.25s;--fd:-1s">
+            <div class="sat-in">
+              <span class="sat-h"><i class="sat-ico"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></i>Hiệu ứng</span>
+              <span class="sa-rows"><span><b>1</b><i></i><u style="--s:2"></u></span><span><b>2</b><i></i><u style="--s:30"></u></span><span><b>3</b><i></i><u style="--s:58"></u></span><i class="sa-head"></i></span>
+            </div>
+          </div>
+          <div class="sat sat-chart" style="--sx:-1;--sz:.8;--sd:1.4s;--fd:-3.5s">
+            <div class="sat-in">
+              <span class="sat-h"><i class="sat-ico"><svg viewBox="0 0 24 24"><path d="M5 20V11h3v9zM10.5 20V5h3v15zM16 20v-6h3v6z"/></svg></i>Biểu đồ</span>
+              <span class="sc2"><span class="sc2-bars"><i style="--h:.42;--i:0"></i><i style="--h:.7;--i:1"></i><i style="--h:.54;--i:2"></i><i style="--h:.9;--i:3"></i></span><svg class="sc2-donut" viewBox="0 0 36 36"><circle cx="18" cy="18" r="14"/><circle class="arc" cx="18" cy="18" r="14" pathLength="100"/></svg></span>
+            </div>
+          </div>
+          <div class="ed">
+            <div class="ed-bar"><span class="ed-dots"><i></i><i></i><i></i></span><span class="ed-file"><img class="ed-ico" src="assets/ui/pptx-sm.webp" alt="" width="16" height="16">Mẫu Slide Thuyết trình.pptx</span><span class="ed-tools"><i></i><i></i><i></i><i></i></span></div>
+            <div class="ed-ribbon"><span class="ed-tab on" data-tab="home">Trang đầu</span><span class="ed-tab" data-tab="insert">Chèn</span><span class="ed-tab" data-tab="design">Thiết kế</span><span class="ed-tab" data-tab="anim">Hiệu ứng</span><span class="ed-chips"><i></i><i></i><i></i><i></i><i></i></span></div>
+            <div class="ed-body">
+              <div class="ed-thumbs"><b class="mini-l0 on"></b><b class="mini-l1"></b><b class="mini-l2"></b></div>
+              <div class="ed-stage">
+                <div class="ld" id="layoutDemo" data-layout="1">
+                  <div class="ld-slide">
+                    <i class="ld-b ld-img" data-b="img1"></i>
+                    <i class="ld-b ld-img" data-b="img2"></i>
+                    <i class="ld-b ld-img" data-b="img3"></i>
+                    <i class="ld-b ld-head" data-b="t1"></i>
+                    <i class="ld-b ld-head" data-b="t2"></i>
+                    <i class="ld-b ld-line" data-b="t3"></i>
+                    <i class="ld-b ld-line" data-b="t4"></i>
+                    <i class="ld-b ld-line" data-b="t5"></i>
+                    <i class="ld-b ld-line" data-b="t6"></i>
+                    <i class="ld-b ld-line" data-b="t7"></i>
+                    <div class="ld-guides"></div>
+                    <div class="ld-sel"><i></i><i></i><i></i><i></i></div>
+                    <div class="ld-marks"></div>
+                  </div>
+                  <!-- Các bảng bật lên: thanh chữ, bảng màu, ý tưởng thiết kế, cỡ ảnh, thông báo đã lưu -->
+                  <div class="ld-pop pop-text"><b>B</b><i>I</i><u>U</u><span class="pt-font">Gilroy</span><span class="pt-size">44</span></div>
+                  <div class="ld-pop pop-color"><i style="--c:#072251"></i><i style="--c:#256eed" data-pick></i><i style="--c:#4fb3ff"></i><i style="--c:#ffb648"></i><i style="--c:#ff5c8a"></i></div>
+                  <div class="ld-pop pop-design"><span class="pd-title"><svg viewBox="0 0 24 24"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z"/></svg>Ý tưởng thiết kế</span><span class="pd-list"><b class="mini-l0"></b><b class="mini-l1"></b><b class="mini-l2"></b></span></div>
+                  <div class="ld-pop ld-size">1280 × 720</div>
+                  <div class="ld-pop ld-toast"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Đã lưu thay đổi</div>
+                  <div class="ld-pop ld-morph"><svg viewBox="0 0 24 24"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z"/></svg>Morph</div>
+                  <svg class="ld-cursor" viewBox="0 0 24 24" width="22" height="22"><path d="M4 2.5l15 9.2-6.6 1.6 3.8 7.1-2.9 1.5-3.7-7.2L4 19.6z" fill="#072251" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                </div>
+              </div>
+              <div class="ed-panel"><i></i><i></i><i></i><i class="sw"></i><i></i><i></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap block cats-block" aria-labelledby="catsTitle">
+      <div class="block-head"><div><h2 id="catsTitle">Danh mục slide PowerPoint</h2><p class="block-sub">Chọn theo môn học, cấp học hoặc mục đích buổi thuyết trình.</p></div><a class="link-more" href="#slides">Xem tất cả mẫu<svg class="icon"><use href="assets/ui/icons.svg#arrow-right"></use></svg></a></div>
+      <nav class="cats" id="topics" aria-label="Danh mục"></nav>
+    </section>
+
+    <!-- Mẫu nổi bật: mẫu được đánh dấu "nổi bật" trong trang quản lý. Một mẫu lớn, tự chuyển sau vài giây, bấm thẻ tên để đổi (storefront.js: renderFeatured) -->
+    <section class="wrap block feat-block" id="featBlock" aria-labelledby="featTitle" hidden>
+      <div class="block-head"><div><h2 id="featTitle">Mẫu nổi bật</h2><p class="block-sub">Những mẫu Bslide chọn ra từ kho. Xem nhanh từng mẫu ngay tại đây.</p></div></div>
+      <div class="spot" id="spot">
+        <div class="spot-main" id="spotMain" aria-live="polite"></div>
+        <div class="spot-tabs" id="spotTabs" role="group" aria-label="Chọn mẫu nổi bật"></div>
+      </div>
+    </section>
+
+    <section class="wrap block home-grid" aria-labelledby="homeGridTitle">
+      <div class="block-head"><div><h2 id="homeGridTitle">Mẫu mới nhất</h2><p class="block-sub">Những mẫu vừa thêm vào kho. Bấm vào bìa để xem chi tiết mẫu.</p></div><a class="link-more" id="homeMore" href="#slides?sap-xep=moi" hidden>Xem cả kho mẫu<svg class="icon"><use href="assets/ui/icons.svg#arrow-right"></use></svg></a></div>
+      <div class="grid grid-lg" id="newGrid"></div>
+    </section>
+
+    <!-- Mẫu đang được tìm kiếm: từ khóa lấy từ siteConfig.trending (sửa trong trang quản lý). Bấm từ khóa thì lưới đổi theo (storefront.js: renderTrending) -->
+    <section class="wrap block trend-block" id="trendBlock" aria-labelledby="trendTitle" hidden>
+      <div class="block-head"><div><h2 id="trendTitle">Tìm nhanh theo chủ đề</h2><p class="block-sub">Bấm một chủ đề để xem ngay các mẫu phù hợp.</p></div><a class="link-more" id="trendMore" href="#slides">Xem tất cả kết quả<svg class="icon"><use href="assets/ui/icons.svg#arrow-right"></use></svg></a></div>
+      <div class="trend-keys" id="trendKeys" role="group" aria-label="Từ khóa"></div>
+      <div class="grid grid-lg" id="trendGrid" aria-live="polite"></div>
+    </section>
+
+    <!-- Dải slogan chạy ngang: hàng chữ đặc và hàng chữ viền chạy ngược chiều, cuộn trang thì chạy nhanh hơn (storefront.js: sloganBand) -->
+    <section class="slogan" aria-label="Thiết kế chỉn chu, dễ dàng chỉnh sửa, tự tin thuyết trình">
+      <div class="sl-row" data-dir="-1" aria-hidden="true"><div class="sl-lane"><span>Thiết kế chỉn chu</span><i class="sl-leaf"></i><span>Dễ dàng chỉnh sửa</span><i class="sl-leaf"></i><span>Tự tin thuyết trình</span><i class="sl-leaf"></i></div></div>
+      <div class="sl-row sl-out" data-dir="1" aria-hidden="true"><div class="sl-lane"><span>Mẫu PowerPoint tiếng Việt</span><i class="sl-leaf"></i><span>Bslide</span><i class="sl-leaf"></i><span>Slide đẹp cho mọi bài trình bày</span><i class="sl-leaf"></i></div></div>
+    </section>
+
+    <!-- Ba bước mua: nền trắng với lưới lục giác chìm. Cuộn tới thì sóng sáng xanh lan qua lưới, rê chuột thì các ô quanh con trỏ sáng lên (storefront.js: stepsGlow) -->
+    <section class="block steps-band" id="how" aria-labelledby="howTitle">
+      <div class="sb-bg" aria-hidden="true"><i class="sb-glow g1"></i><i class="sb-glow g2"></i><i class="sb-hex"></i><i class="sb-wave"></i><i class="sb-spot"></i></div>
+      <div class="wrap">
+        <div class="block-head"><div><h2 id="howTitle">Mua mẫu trong ba bước</h2><p class="block-sub">Không cần nhắn tin chờ duyệt. Chuyển khoản xong là tải được ngay.</p></div></div>
+        <ol class="steps">
+          <li><span class="step-n">1</span><h3>Chọn mẫu</h3><p>Bấm vào bìa để xem ảnh mẫu, số slide và giá.</p></li>
+          <li><span class="step-n">2</span><h3>Quét mã QR</h3><p>Đăng nhập bằng email, không cần mật khẩu. Mở app ngân hàng quét mã, số tiền và nội dung đã điền sẵn.</p></li>
+          <li><span class="step-n">3</span><h3>Tải file ngay</h3><p>Hệ thống tự nhận tiền và mở nút tải. Link tải cũng gửi vào email của bạn.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Tài nguyên thiết kế: lối tắt tới trang Tài nguyên và Hướng dẫn -->
+    <section class="wrap block res-block" aria-labelledby="resTitle">
+      <div class="block-head"><div><h2 id="resTitle">Tài nguyên thiết kế</h2><p class="block-sub">Bố cục, bảng màu và mẹo làm slide, dùng miễn phí cho bài thuyết trình tiếp theo.</p></div><a class="link-more" href="#tai-nguyen">Xem tài nguyên<svg class="icon"><use href="assets/ui/icons.svg#arrow-right"></use></svg></a></div>
+      <div class="res-grid">
+        <a class="res res-main" href="#tai-nguyen/bo-cuc">
+          <span class="res-art" aria-hidden="true"><i class="mini-l2"></i><i class="mini-l1"></i><i class="mini-l0"></i></span>
+          <span class="res-txt"><b>Bộ 3 bố cục PowerPoint</b><span>Trang bìa, trang đối chiếu và trang kết luận ở tỉ lệ 16:9. Mở file là thay được chữ, ảnh và màu.</span><span class="res-go">Xem và tải bố cục<svg class="icon" aria-hidden="true"><use href="assets/ui/icons.svg#download"></use></svg></span></span>
+        </a>
+        <a class="res res-pal" href="#tai-nguyen/bang-mau">
+          <span class="res-sw" aria-hidden="true"><i style="--c:#256eed"></i><i style="--c:#182542"></i><i style="--c:#e8f3ff"></i><i style="--c:#ffffff"></i></span>
+          <span class="res-txt"><b>Bảng màu xanh học đường</b><span>Bốn mã màu cho điểm nhấn, tiêu đề và nền. Bấm để sao chép.</span><span class="res-go">Lấy mã màu<svg class="icon" aria-hidden="true"><use href="assets/ui/icons.svg#arrow-right"></use></svg></span></span>
+        </a>
+        <a class="res res-tip" href="#huong-dan/dan-y"><span class="res-n" aria-hidden="true">1</span><span class="res-txt"><b>Chia dàn ý thành từng slide</b><span>Mỗi slide trả lời một câu hỏi người nghe cần nhớ.</span></span><svg class="icon res-arrow" aria-hidden="true"><use href="assets/ui/icons.svg#arrow-up-right"></use></svg></a>
+        <a class="res res-tip" href="#huong-dan/can-bo-cuc"><span class="res-n" aria-hidden="true">2</span><span class="res-txt"><b>Căn bố cục, rõ thứ tự đọc</b><span>Align và Distribute để các khối thẳng hàng, cách đều.</span></span><svg class="icon res-arrow" aria-hidden="true"><use href="assets/ui/icons.svg#arrow-up-right"></use></svg></a>
+        <a class="res res-tip" href="#huong-dan/hieu-ung"><span class="res-n" aria-hidden="true">3</span><span class="res-txt"><b>Dùng Morph giải thích chuyển động</b><span>Nhân đôi slide, dời hình, chọn Morph là xong.</span></span><svg class="icon res-arrow" aria-hidden="true"><use href="assets/ui/icons.svg#arrow-up-right"></use></svg></a>
+      </div>
+    </section>
+
+    <!-- Thiết kế theo yêu cầu: thẻ báo giá bên trái, thẻ designer gọn bên phải (ảnh từ bụng lên nhô khỏi mép trên thẻ,
+         sau lưng là tấm slide kính đang được thiết kế: biểu đồ mọc, khung chọn 4 nút kéo, con trỏ Bslide kéo giãn hình,
+         đường căn, Morph tròn thành lá). Cuộn tới thì ảnh trồi lên và số đếm lên (storefront.js: designerCard) -->
+    <section class="wrap block svc-block" id="designer" aria-label="Thiết kế slide theo yêu cầu">
+      <div class="svc-grid">
+        <div class="service">
+          <div class="service-copy"><h2>Cần slide riêng cho bài của bạn?</h2><p>Gửi nội dung, chọn gói Cơ bản, Nâng cao hoặc Doanh nghiệp. Bslide báo giá theo số slide và thời hạn.</p>
+            <ul class="svc-tiers" aria-label="Các gói thiết kế">
+              <li><a href="#bao-gia/co-ban">Cơ bản</a></li>
+              <li><a href="#bao-gia/nang-cao">Nâng cao</a></li>
+              <li><a href="#bao-gia/doanh-nghiep">Doanh nghiệp</a></li>
+            </ul>
+            <a class="btn ring-btn" href="#bao-gia">Thiết kế theo ý tưởng của bạn<svg class="icon"><use href="assets/ui/icons.svg#arrow-right"></use></svg></a></div>
+          <div class="service-art" aria-hidden="true"><i class="mini-l2"></i><i class="mini-l1"></i><i class="mini-l0"></i></div>
+        </div>
+        <aside class="dz" aria-labelledby="dzName">
+          <!-- Nền có chiều sâu: lưới tường (::before), sàn lưới phối cảnh trôi về phía người xem, hai vùng sáng trôi chậm,
+               quầng sáng sau đầu, ba lục giác mờ nhòe ở các độ sâu khác nhau (gần thì to và nhòe hơn), hạt mịn (::after).
+               Rê chuột thì các lớp lệch theo độ sâu (data-depth: số px lệch tối đa) và có đốm sáng theo chuột -->
+          <div class="dz-bg" aria-hidden="true">
+            <span class="dz-light l1" data-depth="8"></span><span class="dz-light l2" data-depth="12"></span>
+            <span class="dz-haze" data-depth="6"></span><span class="dz-floor" data-depth="10"><span></span></span>
+            <i data-depth="14"></i>
+            <span class="dz-bokeh b1" data-depth="5"><span></span></span><span class="dz-bokeh b2" data-depth="16"><span></span></span><span class="dz-bokeh b3" data-depth="26"><span></span></span>
+            <span class="dz-spot"></span>
+          </div>
+          <div class="dz-info">
+            <h3 class="dz-name" id="dzName">Hoàng Đạt</h3>
+            <p class="dz-role">Designer</p>
+            <ul class="dz-stats">
+              <li><span class="dz-ico" aria-hidden="true"><svg><use href="assets/ui/about-icons.svg#medal"></use></svg></span><span><b><span data-count="3">3</span> năm</b> kinh nghiệm</span></li>
+              <li><span class="dz-ico" aria-hidden="true"><svg><use href="assets/ui/about-icons.svg#users"></use></svg></span><span><b><span data-count="100">100</span>+</b> khách hàng</span></li>
+              <li><span class="dz-ico" aria-hidden="true"><svg><use href="assets/ui/about-icons.svg#layers"></use></svg></span><span><b><span data-count="150">150</span>+</b> mẫu PowerPoint</span></li>
+            </ul>
+            <a class="btn dz-btn" data-zalo href="#bao-gia" target="_blank" rel="noopener"><svg class="dz-zalo" aria-hidden="true"><use href="assets/ui/about-icons.svg#zalo-app"></use></svg>Liên hệ qua Zalo</a>
+          </div>
+          <div class="dz-photo">
+            <div class="dz-deck" aria-hidden="true">
+              <div class="ds">
+                <i class="ds-title"></i><i class="ds-line l1"></i><i class="ds-line l2"></i><i class="ds-line l3"></i>
+                <span class="ds-chart"><i></i><i></i><i></i><i></i></span>
+                <span class="ds-obj"><i class="ds-shape"></i><span class="ds-sel"><i></i><i></i><i></i><i></i></span></span>
+                <i class="ds-guide"></i>
+                <span class="ds-tag">Morph</span>
+                <i class="ds-cur"><svg viewBox="0 0 24 24"><path d="M4 2.5l15 9.2-6.6 1.6 3.8 7.1-2.9 1.5-3.7-7.2L4 19.6z"/></svg></i>
+              </div>
+            </div>
+            <img src="assets/about/designer.webp" srcset="assets/about/designer-sm.webp 380w, assets/about/designer.webp 640w" sizes="(max-width: 600px) 190px, 300px" alt="Hoàng Đạt, designer của Bslide" width="640" height="747" loading="lazy" decoding="async"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="wrap block faq-block" aria-labelledby="faqTitle">
+      <div class="block-head"><div><h2 id="faqTitle">Câu hỏi thường gặp</h2><p class="block-sub">Chưa thấy câu trả lời? Nhắn Bslide qua Zalo, chúng mình thường trả lời trong ngày.</p></div></div>
+      <div class="faq">
+        <details><summary>Mua xong bao lâu thì nhận được file?</summary><p>Thường chỉ vài giây sau khi chuyển khoản. Trang thanh toán tự nhận tiền và hiện nút tải, đồng thời gửi link tải vào email của bạn.</p></details>
+        <details><summary>Tải lại file đã mua ở đâu?</summary><p>Vào mục "Mẫu của tôi", đăng nhập bằng email đã dùng khi mua. Mẫu đã mua tải lại được bất cứ lúc nào.</p></details>
+        <details><summary>File mở bằng phần mềm nào?</summary><p>File định dạng .pptx, mở và sửa được bằng PowerPoint 2016 trở lên. Chữ, ảnh và màu đều thay được.</p></details>
+        <details><summary>Ghi sai nội dung chuyển khoản thì sao?</summary><p>Đơn sẽ không tự xác nhận. Gửi ảnh chụp giao dịch kèm mã đơn qua Zalo, chúng mình đối chiếu và mở quyền tải cho bạn.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <!-- KHO MẪU -->
+  <main class="page wrap" data-page="catalog" id="slides" hidden tabindex="-1">
+    <div class="page-head">
+      <div><h1>Kho mẫu PowerPoint</h1><p class="lead">Lọc theo chủ đề, mức giá hoặc gõ tên môn học để tìm nhanh.</p></div>
+      <span class="result-count" id="resultCount" role="status"></span>
+    </div>
+    <div class="toolbar">
+      <div class="search-halo small">
+        <form class="search" id="catalogSearch" role="search" autocomplete="off">
+          <svg class="icon"><use href="assets/ui/icons.svg#search"></use></svg>
+          <input id="catalogQuery" type="search" aria-label="Tìm trong kho mẫu" placeholder="Tìm tên mẫu, môn học…">
+        </form>
+      </div>
+      <div class="select"><span class="sr-only">Lọc giá</span><select id="priceFilter" aria-label="Lọc giá"><option value="">Mọi mức giá</option><option value="mien-phi">Miễn phí</option><option value="co-phi">Có phí</option></select><svg class="icon"><use href="assets/ui/icons.svg#chevron-down"></use></svg></div>
+      <div class="select"><span class="sr-only">Sắp xếp</span><select id="sortBy" aria-label="Sắp xếp"><option value="">Nổi bật</option><option value="moi">Mới nhất</option><option value="gia-tang">Giá tăng dần</option><option value="gia-giam">Giá giảm dần</option><option value="so-slide">Nhiều slide nhất</option></select><svg class="icon"><use href="assets/ui/icons.svg#chevron-down"></use></svg></div>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Chủ đề"></div>
+    <h2 class="sr-only">Danh sách mẫu</h2>
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <!-- CHI TIẾT MẪU -->
+  <main class="page wrap" data-page="detail" id="detail" hidden></main>
+
+  <!-- THANH TOÁN -->
+  <main class="page wrap" data-page="checkout" id="checkout" hidden></main>
+
+  <!-- TÀI KHOẢN: Mẫu của tôi (chỉ hiện khi chạy cùng máy chủ) -->
+  <main class="page wrap" data-page="account" id="tai-khoan" hidden></main>
+
+  <!-- TÀI NGUYÊN -->
+  <main class="page wrap hub" data-page="tai-nguyen" id="tai-nguyen" hidden>
+    <div class="page-head"><div><h1>Tài nguyên thiết kế</h1><p class="lead">Bố cục và bảng màu cho bài thuyết trình tiếp theo của nhóm.</p></div></div>
+    <div class="hub-grid">
+      <article class="panel" id="bo-cuc">
+        <div class="layout-art" aria-hidden="true"><i class="mini-l0"></i><i class="mini-l1"></i><i class="mini-l2"></i></div>
+        <h2>Bộ 3 bố cục PowerPoint</h2><p>Trang bìa, trang đối chiếu và trang kết luận ở tỉ lệ 16:9. Mở file để thay chữ, ảnh và màu.</p>
+        <a href="assets/tai-nguyen/bo-cuc-thuyet-trinh.pptx" download class="btn"><svg class="icon"><use href="assets/ui/icons.svg#download"></use></svg>Tải bố cục (.pptx)</a>
+      </article>
+      <article class="panel" id="bang-mau">
+        <div class="swatches" aria-hidden="true"><i style="--c:#256eed"></i><i style="--c:#182542"></i><i style="--c:#E8F3FF"></i><i style="--c:#FFFFFF"></i></div>
+        <h2>Bảng màu xanh học đường</h2><p>Xanh cho điểm nhấn, navy cho tiêu đề, nền sáng cho nội dung dài. Bấm mã màu để sao chép.</p>
+        <div class="palette"><button type="button" data-copy="#256eed" style="--c:#256eed">Xanh chủ đạo <code>#256eed</code></button><button type="button" data-copy="#182542" style="--c:#182542">Navy <code>#182542</code></button><button type="button" data-copy="#E8F3FF" style="--c:#E8F3FF">Xanh nhạt <code>#E8F3FF</code></button><button type="button" data-copy="#FFFFFF" style="--c:#FFFFFF">Trắng <code>#FFFFFF</code></button></div>
+      </article>
+    </div>
+  </main>
+
+  <!-- HƯỚNG DẪN -->
+  <main class="page wrap hub" data-page="huong-dan" id="huong-dan" hidden>
+    <div class="page-head"><div><h1>Làm slide dễ theo dõi</h1><p class="lead">Ba thao tác biến dàn ý thành bài thuyết trình rõ ràng.</p></div></div>
+    <div class="faq lessons">
+      <details id="dan-y" open><summary>Chia dàn ý thành từng slide</summary><p>Viết một câu trả lời cho câu hỏi “Người nghe cần nhớ gì sau phần này?”. Dùng câu đó làm tiêu đề rồi chọn một hình hoặc một số liệu để minh họa.</p><p>Ví dụ với Toán 10, dành một trang để vẽ hai vectơ cùng gốc. Ở trang sau, hoàn thiện hình bình hành và tô màu đường chéo biểu diễn vectơ tổng.</p></details>
+      <details id="can-bo-cuc"><summary>Căn bố cục và làm rõ thứ tự đọc</summary><p>Đặt tiêu đề cùng một vị trí trên các trang. Với hai khối song song, chọn cả hai rồi dùng Align Top. Với ba khối trở lên, dùng Distribute Horizontally để chia đều khoảng cách.</p><p>Chạy trình chiếu và lùi ra xa màn hình. Nếu khó nhận ra ý chính, rút ngắn tiêu đề và dành thêm chỗ cho minh họa.</p></details>
+      <details id="hieu-ung"><summary>Dùng Morph để giải thích chuyển động</summary><p>Nhân đôi slide chứa hình cần chuyển động. Trên bản sao, di chuyển hoặc đổi kích thước chính hình đó. Chọn hiệu ứng Morph trong thẻ Transitions của slide thứ hai.</p><p>Trình chiếu từ slide đầu và bấm sang trang kế để xem chuyển động.</p></details>
+    </div>
+  </main>
+
+  <!-- BÁO GIÁ: ba gói, mỗi gói có một slide chạy thử cho thấy mức hiệu ứng; phần soạn yêu cầu bằng nút chọn nhanh,
+       lời nhắn gửi Bslide cập nhật ngay khi điền (store-tools.js). -->
+  <main class="page wrap hub quote-page" data-page="bao-gia" id="bao-gia" hidden>
+    <div class="page-head"><div><h1>Báo giá làm slide</h1><p class="lead">Mỗi gói có một slide chạy thử để bạn thấy mức hiệu ứng. Chọn gói và số slide là có giá tạm tính, lời nhắn gửi Bslide cũng tự soạn sẵn.</p></div></div>
+    <form id="quoteForm" class="quote" novalidate>
+      <fieldset class="q-tiers"><legend class="sr-only">Chọn gói thiết kế</legend>
+        <label class="q-tier" data-tier="co-ban">
+          <input type="radio" name="plan" value="Cơ bản" checked>
+          <span class="q-stage qs-basic" aria-hidden="true">
+            <i class="qb-img"></i>
+            <b class="qb-title">Năng lượng<br>tái tạo</b>
+            <i class="qb-sub"></i>
+            <i class="qb-li" style="--d:.9s;--w:27%;--t:63%"></i>
+            <i class="qb-li" style="--d:1.05s;--w:22%;--t:71%"></i>
+            <i class="qb-li" style="--d:1.2s;--w:17%;--t:79%"></i>
+          </span>
+          <span class="q-tbody">
+            <span class="q-thead"><i class="q-radio"></i><strong>Cơ bản</strong><span class="q-meter" role="img" aria-label="Mức hiệu ứng 1 trên 3"><i class="on"></i><i></i><i></i></span></span>
+            <span class="q-price" hidden></span>
+            <span class="q-desc">Dàn trang từ nội dung có sẵn, hợp với bài tập nhóm và thuyết trình trên lớp.</span>
+          </span>
+        </label>
+        <label class="q-tier" data-tier="nang-cao">
+          <input type="radio" name="plan" value="Nâng cao">
+          <span class="q-stage qs-adv" aria-hidden="true">
+            <i class="qa-blob"></i>
+            <b class="qa-title">Kết quả khảo sát</b>
+            <i class="qa-line"></i>
+            <span class="qa-kpi"><b class="qa-num"></b><i></i><i></i></span>
+            <span class="qa-chart"><i style="--h:34%;--i:0"></i><i style="--h:54%;--i:1"></i><i style="--h:46%;--i:2"></i><i style="--h:68%;--i:3"></i><i style="--h:82%;--i:4"></i><svg viewBox="0 0 156 100" preserveAspectRatio="none"><polyline pathLength="1" points="15.6,58 46.8,38 78,46 109.2,24 140.4,10"/></svg><em></em></span>
+            <span class="qa-tags"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i></span>
+          </span>
+          <span class="q-tbody">
+            <span class="q-thead"><i class="q-radio"></i><strong>Nâng cao</strong><span class="q-meter" role="img" aria-label="Mức hiệu ứng 2 trên 3"><i class="on"></i><i class="on"></i><i></i></span></span>
+            <span class="q-price" hidden></span>
+            <span class="q-desc">Minh họa, biểu đồ và hiệu ứng theo nội dung, hợp với đồ án và cuộc thi.</span>
+          </span>
+        </label>
+        <label class="q-tier" data-tier="doanh-nghiep">
+          <input type="radio" name="plan" value="Doanh nghiệp">
+          <span class="q-stage qs-pro" aria-hidden="true">
+            <span class="qp-dust"><i style="--x:8%;--s:1;--t:7s;--d:-1s"></i><i style="--x:19%;--s:.7;--t:9s;--d:-5s"></i><i style="--x:31%;--s:1.2;--t:8s;--d:-3s"></i><i style="--x:46%;--s:.8;--t:10s;--d:-7s"></i><i style="--x:58%;--s:1;--t:7.5s;--d:-2s"></i><i style="--x:71%;--s:.6;--t:9.5s;--d:-6s"></i><i style="--x:83%;--s:1.1;--t:8.5s;--d:-4s"></i><i style="--x:93%;--s:.7;--t:11s;--d:-8s"></i></span>
+            <i class="qp-s qp-a"></i><i class="qp-s qp-b"></i><i class="qp-s qp-c"></i><i class="qp-s qp-d"></i>
+            <span class="qp-t1"><b><span style="--i:0">Tầm</span> <span style="--i:1">nhìn</span></b><b><span style="--i:2">2030</span></b><small>Hồ sơ năng lực</small></span>
+            <span class="qp-t2"><b>Doanh thu</b><small>Báo cáo năm 2027</small></span>
+            <span class="qp-n"><small>Tăng trưởng</small><b class="qp-num"></b></span>
+            <b class="qp-t3">Giá trị cốt lõi</b>
+            <span class="qp-cards"><span style="--i:0"><i></i><b>Sáng tạo</b><em></em></span><span style="--i:1"><i></i><b>Tận tâm</b><em></em></span><span style="--i:2"><i></i><b>Bền vững</b><em></em></span></span>
+            <i class="qp-sweep"></i>
+          </span>
+          <span class="q-tbody">
+            <span class="q-thead"><i class="q-radio"></i><strong>Doanh nghiệp</strong><span class="q-meter" role="img" aria-label="Mức hiệu ứng 3 trên 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></span>
+            <span class="q-price" hidden></span>
+            <span class="q-desc">Theo nhận diện thương hiệu cho hồ sơ năng lực, báo cáo, giới thiệu sản phẩm.</span>
+          </span>
+        </label>
+      </fieldset>
+
+      <div class="q-build">
+        <div class="panel q-form">
+          <div class="q-form-head"><h2>Kể chúng mình nghe bạn cần gì</h2><p>Bấm chọn nhanh, không cần điền hết. Lời nhắn bên cạnh tự cập nhật.</p></div>
+          <fieldset class="q-group"><legend>Slide dùng cho việc gì?</legend>
+            <div class="q-chips">
+              <label class="q-chip"><input type="radio" name="purpose" value="Thuyết trình trên lớp"><span>Thuyết trình trên lớp</span></label>
+              <label class="q-chip"><input type="radio" name="purpose" value="Đồ án, luận văn"><span>Đồ án, luận văn</span></label>
+              <label class="q-chip"><input type="radio" name="purpose" value="Cuộc thi"><span>Cuộc thi</span></label>
+              <label class="q-chip"><input type="radio" name="purpose" value="Báo cáo công việc"><span>Báo cáo công việc</span></label>
+              <label class="q-chip"><input type="radio" name="purpose" value="Hồ sơ năng lực"><span>Hồ sơ năng lực</span></label>
+              <label class="q-chip"><input type="radio" name="purpose" value="Giới thiệu sản phẩm"><span>Giới thiệu sản phẩm</span></label>
+              <label class="q-chip"><input type="radio" name="purpose" value="Việc khác"><span>Việc khác</span></label>
+            </div>
+          </fieldset>
+          <div class="q-group"><span class="q-label" id="qCountLabel">Số slide dự kiến</span>
+            <div class="q-count">
+              <span class="q-stepper"><button type="button" data-step="-1" aria-label="Bớt 1 slide"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><input name="count" type="number" min="1" max="200" step="1" value="15" inputmode="numeric" aria-labelledby="qCountLabel"><button type="button" data-step="1" aria-label="Thêm 1 slide"><svg class="icon"><use href="assets/ui/icons.svg#plus"></use></svg></button></span>
+              <input class="q-range" name="countRange" type="range" min="5" max="60" step="1" value="15" aria-label="Kéo để chọn số slide">
+            </div>
+          </div>
+          <fieldset class="q-group"><legend>Nội dung đã có</legend>
+            <div class="q-chips">
+              <label class="q-chip"><input type="radio" name="content" value="Đã có nội dung đầy đủ"><span>Đã có nội dung đầy đủ</span></label>
+              <label class="q-chip"><input type="radio" name="content" value="Có dàn ý, cần biên tập thêm"><span>Có dàn ý, cần biên tập thêm</span></label>
+              <label class="q-chip"><input type="radio" name="content" value="Mới có chủ đề"><span>Mới có chủ đề</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="q-group"><legend>Phong cách bạn thích <small>chọn nhiều</small></legend>
+            <div class="q-chips">
+              <label class="q-chip"><input type="checkbox" name="style" value="Tối giản"><span>Tối giản</span></label>
+              <label class="q-chip"><input type="checkbox" name="style" value="Trẻ trung"><span>Trẻ trung</span></label>
+              <label class="q-chip"><input type="checkbox" name="style" value="Sang trọng"><span>Sang trọng</span></label>
+              <label class="q-chip"><input type="checkbox" name="style" value="Công nghệ"><span>Công nghệ</span></label>
+              <label class="q-chip"><input type="checkbox" name="style" value="Học thuật"><span>Học thuật</span></label>
+              <label class="q-chip"><input type="checkbox" name="style" value="Theo màu thương hiệu"><span>Theo màu thương hiệu</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="q-group"><legend>Muốn có thêm <small>chọn nhiều</small></legend>
+            <div class="q-chips">
+              <label class="q-chip"><input type="checkbox" name="extra" value="Hiệu ứng Morph"><span>Hiệu ứng Morph</span></label>
+              <label class="q-chip"><input type="checkbox" name="extra" value="Biểu đồ động"><span>Biểu đồ động</span></label>
+              <label class="q-chip"><input type="checkbox" name="extra" value="Icon và minh họa"><span>Icon và minh họa</span></label>
+              <label class="q-chip"><input type="checkbox" name="extra" value="Chèn video, âm thanh"><span>Chèn video, âm thanh</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="q-group"><legend>Cần nhận khi nào?</legend>
+            <div class="q-chips">
+              <label class="q-chip"><input type="radio" name="when" value="Trong 24 giờ"><span>Trong 24 giờ</span></label>
+              <label class="q-chip"><input type="radio" name="when" value="Trong 2–3 ngày"><span>2–3 ngày</span></label>
+              <label class="q-chip"><input type="radio" name="when" value="Trong 1 tuần"><span>Trong 1 tuần</span></label>
+              <label class="q-chip"><input type="radio" name="when" value="Không gấp"><span>Không gấp</span></label>
+            </div>
+            <label class="q-field q-date"><span class="q-ft">Hoặc chọn ngày cụ thể</span><input class="q-input" name="deadline" type="date"></label>
+          </fieldset>
+          <label class="q-field"><span class="q-ft">Chủ đề và yêu cầu</span><textarea class="q-input" name="notes" rows="4" placeholder="Môn học hoặc lĩnh vực, ý chính cần trình bày, màu hay mẫu bạn thích…"></textarea></label>
+          <label class="q-field"><span class="q-ft">Link tài liệu <small>nếu có</small></span><input class="q-input" name="link" type="url" inputmode="url" placeholder="Google Drive, Canva hoặc slide tham khảo"></label>
+          <div class="q-two">
+            <label class="q-field"><span class="q-ft">Tên của bạn <small>không bắt buộc</small></span><input class="q-input" name="name" type="text" autocomplete="name" placeholder="Ví dụ: Minh Anh"></label>
+            <label class="q-field"><span class="q-ft">Số Zalo <small>không bắt buộc</small></span><input class="q-input" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Để Bslide liên hệ lại"></label>
+          </div>
+        </div>
+        <aside class="panel q-sum" aria-labelledby="qSumTitle">
+          <div class="q-sum-head"><h2 id="qSumTitle">Lời nhắn gửi Bslide</h2><button type="button" class="q-reset" id="qReset"><svg class="icon"><use href="assets/ui/icons.svg#trash"></use></svg>Làm lại</button></div>
+          <div class="q-est" id="qEst" hidden><span class="q-est-l">Tạm tính</span><b class="q-est-v" id="qEstVal"></b><small class="q-est-n" id="qEstNote"></small></div>
+          <div class="q-chat">
+            <div class="q-to"><img src="assets/brand/bslide-mark.svg" alt="" width="34" height="34"><span><b>Bslide</b><small>Thường trả lời trong ngày</small></span></div>
+            <p class="q-bubble" id="brief"></p>
+          </div>
+          <div class="q-send">
+            <a class="btn ring-btn q-zalo" id="sendZalo" target="_blank" rel="noopener" hidden><svg class="icon"><use href="assets/ui/icons.svg#message-circle"></use></svg>Gửi qua Zalo</a>
+            <button type="button" class="btn btn-ghost" id="copyBrief"><svg class="icon"><use href="assets/ui/icons.svg#copy"></use></svg><span>Sao chép lời nhắn</span></button>
+            <a class="btn btn-ghost" id="sendMail" hidden><svg class="icon"><use href="assets/ui/icons.svg#arrow-up-right"></use></svg>Gửi email</a>
+            <a class="btn btn-ghost" id="sendFb" target="_blank" rel="noopener" hidden><svg class="icon"><use href="assets/ui/icons.svg#user"></use></svg>Facebook</a>
+          </div>
+          <p class="feedback" id="copyStatus" role="status"></p>
+          <div class="q-done" id="qDone" hidden>
+            <span class="q-done-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
+            <span class="q-done-txt"><b>Đã chép lời nhắn</b><span id="qDoneText"></span></span>
+          </div>
+          <ol class="q-steps"><li><b>1</b>Gửi lời nhắn này cho Bslide</li><li><b>2</b>Chúng mình chốt giá và thời gian làm</li><li><b>3</b>Nhận file PowerPoint</li></ol>
+        </aside>
+      </div>
+    </form>
+    <!-- Thanh dính đáy (màn hẹp, khi khung lời nhắn chưa hiện): gói, số slide, giá tạm tính và nút gửi -->
+    <div class="q-dock" id="qDock">
+      <span class="q-dock-info"><small id="qDockPlan"></small><b id="qDockVal"></b></span>
+      <a class="btn ring-btn q-dock-go" id="qDockZalo" target="_blank" rel="noopener" hidden><svg class="q-dock-z" aria-hidden="true"><use href="assets/ui/about-icons.svg#zalo"></use></svg>Gửi qua Zalo</a>
+      <button type="button" class="btn ring-btn q-dock-go" id="qDockMsg" hidden>Xem lời nhắn</button>
+    </div>
+  </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap foot">
+      <div><span class="logo foot-logo"><img class="logo-mark" src="assets/brand/bslide-mark.svg" alt="" width="100" height="100"><img class="logo-word" src="assets/brand/bslide-wordmark-white.png" alt="Bslide" width="880" height="252"></span><p>Mẫu PowerPoint tiếng Việt cho học sinh, sinh viên, giáo viên và doanh nghiệp.</p><div class="foot-social" id="footSocial" aria-label="Bslide trên mạng xã hội"></div></div>
+      <nav aria-label="Cuối trang"><b>Cửa hàng</b><a href="#slides">Tất cả mẫu</a><a href="#slides?gia=mien-phi">Mẫu miễn phí</a><a href="#how">Cách mua</a></nav>
+      <nav aria-label="Hỗ trợ"><b>Hỗ trợ</b><a href="#bao-gia">Thiết kế theo yêu cầu</a><a href="#huong-dan">Hướng dẫn</a><a href="#tai-nguyen">Tài nguyên</a><a href="chinh-sach-bao-mat.html">Chính sách bảo mật</a></nav>
+      <div class="foot-contact" id="footContact"><b>Liên hệ</b></div>
+    </div>
+    <div class="wrap foot-bottom"><span>© 2026 Bslide</span><button type="button" class="foot-top" id="toTop">Về đầu trang<svg class="icon"><use href="assets/ui/icons.svg#arrow-up"></use></svg></button></div>
+  </footer>
+
+  <!-- Thanh điều hướng dưới cùng trên điện thoại -->
+  <!-- Nút liên hệ nổi (chủ yếu qua Zalo): bấm mở danh sách kênh; lời chào có logo Bslide hiện một lần mỗi phiên (storefront.js: contactFab) -->
+  <div class="cfab" id="cfab">
+    <div class="cfab-hello" id="cfabHello" hidden>
+      <span class="cfab-logo" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M12 8H53A19.5 19.5 0 0 1 53 47H27V34H52A6.5 6.5 0 0 0 52 21H26V92H12Z"/><path d="M34 53H59A19.5 19.5 0 0 1 59 92H34V79H58A6.5 6.5 0 0 0 58 66H34Z"/></svg></span>
+      <p><b>Bslide</b>Cần tư vấn mẫu hay thiết kế slide? Nhắn Zalo cho mình nha.</p>
+      <button type="button" class="cfab-x" aria-label="Đóng lời chào"><svg class="icon"><use href="assets/ui/icons.svg#x"></use></svg></button>
+    </div>
+    <ul class="cfab-list" id="cfabList">
+      <li><a class="cfab-item is-zalo" data-zalo href="#bao-gia" target="_blank" rel="noopener"><span class="cfab-label">Nhắn Zalo</span><span class="cfab-ico"><svg aria-hidden="true"><use href="assets/ui/about-icons.svg#zalo"></use></svg></span></a></li>
+      <li><a class="cfab-item is-msg" data-msg href="#bao-gia" target="_blank" rel="noopener"><span class="cfab-label">Messenger</span><span class="cfab-ico"><svg aria-hidden="true"><use href="assets/ui/about-icons.svg#messenger"></use></svg></span></a></li>
+      <li><a class="cfab-item is-quote" href="#bao-gia"><span class="cfab-label">Gửi yêu cầu thiết kế</span><span class="cfab-ico"><svg aria-hidden="true"><use href="assets/ui/about-icons.svg#pen"></use></svg></span></a></li>
+    </ul>
+    <button type="button" class="cfab-btn" id="cfabBtn" aria-expanded="false" aria-controls="cfabList" aria-label="Liên hệ Bslide">
+      <svg class="cfab-z" aria-hidden="true"><use href="assets/ui/about-icons.svg#zalo"></use></svg>
+      <svg class="cfab-close" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <nav class="tabbar" aria-label="Điều hướng nhanh">
+    <a href="#/" data-tab="home"><svg class="icon"><use href="assets/ui/icons.svg#house"></use></svg>Trang chủ</a>
+    <a href="#slides" data-tab="slides"><svg class="icon"><use href="assets/ui/icons.svg#layout-grid"></use></svg>Mẫu slide</a>
+    <button type="button" data-tab="search"><svg class="icon"><use href="assets/ui/icons.svg#search"></use></svg>Tìm</button>
+    <button type="button" data-tab="cart"><svg class="icon"><use href="assets/ui/icons.svg#shopping-bag"></use></svg>Giỏ<span class="cart-count tab-count">0</span></button>
+    <a href="#tai-khoan" data-tab="account" data-account hidden><svg class="icon"><use href="assets/ui/icons.svg#user"></use></svg>Của tôi</a>
+  </nav>
+
+  <!-- Giỏ hàng trượt từ phải -->
+  <dialog class="drawer" id="cartDrawer" aria-labelledby="cartTitle">
+    <div class="drawer-head"><h2 id="cartTitle">Giỏ hàng</h2><button type="button" class="icon-btn" data-close aria-label="Đóng giỏ hàng"><svg class="icon"><use href="assets/ui/icons.svg#x"></use></svg></button></div>
+    <div class="drawer-body" id="cartBody"></div>
+    <div class="drawer-foot" id="cartFoot"></div>
+  </dialog>
+
+  <!-- Tìm kiếm nhanh -->
+  <dialog class="palette-dialog" id="searchDialog" aria-label="Tìm mẫu">
+    <form class="palette-search" method="dialog" autocomplete="off">
+      <svg class="icon"><use href="assets/ui/icons.svg#search"></use></svg>
+      <input id="paletteQuery" type="search" placeholder="Gõ tên mẫu, môn học, chủ đề…" aria-label="Tìm mẫu">
+      <!-- Máy tính thấy phím Esc, màn cảm ứng thấy chữ "Đóng" (đổi bằng CSS) -->
+      <button type="button" class="palette-close" data-close-search aria-label="Đóng tìm kiếm"><kbd>Esc</kbd><span>Đóng</span></button>
+    </form>
+    <ul class="palette-list" id="paletteList" role="listbox" aria-label="Kết quả"></ul>
+  </dialog>
+
+  <!-- Đăng nhập hoặc đăng ký (nội dung do authPanel trong storefront.js dựng). Nút đóng đặt sau để ô email được chọn trước -->
+  <dialog class="auth-dialog" id="authDialog" aria-labelledby="authTitle">
+    <div class="auth-body" id="authBody"></div>
+    <button type="button" class="auth-close" data-close aria-label="Đóng"><svg class="icon"><use href="assets/ui/icons.svg#x"></use></svg></button>
+  </dialog>
+
+  <!-- Trình chiếu toàn màn hình (storefront.js: showLightbox, openShow, closeShow) -->
+  <dialog class="lightbox" id="lightbox" aria-label="Trình chiếu mẫu">
+    <div class="lb-top">
+      <span class="lb-name"></span>
+      <span class="lb-hint"><kbd>←</kbd><kbd>→</kbd> lật slide, <kbd>Esc</kbd> thoát</span>
+      <button type="button" class="btn lb-buy" hidden></button>
+      <button type="button" class="icon-btn lb-close" data-close aria-label="Thoát trình chiếu"><svg class="icon"><use href="assets/ui/icons.svg#x"></use></svg></button>
+    </div>
+    <div class="lb-wrap">
+      <button type="button" class="icon-btn lb-prev" aria-label="Slide trước"><svg class="icon"><use href="assets/ui/icons.svg#chevron-left"></use></svg></button>
+      <div class="lb-stage"></div>
+      <button type="button" class="icon-btn lb-next" aria-label="Slide sau"><svg class="icon"><use href="assets/ui/icons.svg#chevron-right"></use></svg></button>
+    </div>
+    <div class="lb-foot"><div class="lb-prog" aria-hidden="true"><i></i></div><p class="lb-caption" aria-live="polite"></p></div>
+  </dialog>
+
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+</body>
+</html>
