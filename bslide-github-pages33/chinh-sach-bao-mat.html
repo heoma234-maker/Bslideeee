@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chính sách bảo mật · Bslide</title>
+<meta name="description" content="Bslide thu thập những thông tin gì, dùng để làm gì và cách yêu cầu xóa dữ liệu.">
+<link rel="icon" href="assets/brand/bslide-mark.svg" type="image/svg+xml">
+<!-- Trang chính sách bảo mật (Bản 21). Facebook và Google yêu cầu link này trước khi bật đăng nhập.
+     Nội dung viết theo đúng những gì máy chủ đang làm (may-chu/src/index.js); đổi cách lưu dữ liệu thì sửa trang này. -->
+<style>
+  @font-face { font-family: Gilroy; src: url(assets/fonts/gilroy-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: Gilroy; src: url(assets/fonts/gilroy-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+  @font-face { font-family: Gilroy; src: url(assets/fonts/gilroy-800.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+  :root { --brand: #256eed; --navy: #121b2f; --muted: #55657c; --line: #e3eaf4; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f7faff; color: var(--navy); font: 400 1.04rem/1.7 Gilroy, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  .top { position: relative; overflow: hidden; padding: 28px 0 64px; background: radial-gradient(70% 120% at 85% 0%, #dfeaff 0%, #f7faff00 60%), radial-gradient(50% 90% at 0% 0%, #eaf1ff 0%, #f7faff00 70%); }
+  .wrap { width: min(760px, calc(100% - 40px)); margin: 0 auto; }
+  .logo { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+  .logo img:first-child { width: 32px; height: 32px; }
+  .logo img:last-child { height: 22px; width: auto; }
+  h1 { margin: 44px 0 10px; color: var(--brand); font-size: clamp(2rem, 1.4rem + 2.6vw, 3rem); font-weight: 800; line-height: 1.1; letter-spacing: -.02em; }
+  .lead { max-width: 60ch; margin: 0; color: var(--muted); font-size: 1.1rem; text-wrap: pretty; }
+  main { margin-top: -28px; padding-bottom: 72px; }
+  .card { padding: clamp(24px, 4vw, 44px); border-radius: 28px; background: #fff; box-shadow: 0 1px 2px #0b1a300d, 0 24px 60px -36px #0b1a3040; }
+  h2 { margin: 34px 0 8px; font-size: 1.3rem; font-weight: 800; line-height: 1.3; }
+  h2:first-child { margin-top: 0; }
+  p, li { color: #2c3a52; text-wrap: pretty; }
+  ul { padding-left: 1.2em; }
+  li + li { margin-top: 4px; }
+  b { color: var(--navy); }
+  a { color: var(--brand); font-weight: 700; text-underline-offset: 3px; }
+  .box { margin-top: 12px; padding: 18px 20px; border-radius: 18px; background: #f1f6ff; }
+  .box p { margin: 0; }
+  .meta { margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: .92rem; }
+  .back { display: inline-flex; margin-top: 26px; padding: 12px 22px; border-radius: 999px; background: var(--brand); color: #fff; text-decoration: none; transition: transform .14s cubic-bezier(.23,1,.32,1), background .2s; }
+  .back:hover { background: #1f63dc; }
+  .back:active { transform: scale(.97); }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="./"><img src="assets/brand/bslide-mark.svg" alt="" width="100" height="100"><img src="assets/brand/bslide-wordmark.png" alt="Bslide" width="880" height="252"></a>
+    <h1>Chính sách bảo mật</h1>
+    <p class="lead">Bslide (bslide.com) chỉ giữ những thông tin cần để bạn mua, tải và tải lại mẫu PowerPoint. Trang này nói rõ đó là thông tin gì, dùng vào việc gì và cách yêu cầu xóa.</p>
+  </div>
+</header>
+<main class="wrap">
+  <article class="card">
+    <h2>Thông tin chúng mình lưu</h2>
+    <ul>
+      <li><b>Tài khoản:</b> địa chỉ email và tên (nếu bạn nhập, hoặc tên lấy từ Google, Facebook khi bạn đăng nhập bằng hai cách này).</li>
+      <li><b>Mật khẩu:</b> nếu bạn tạo tài khoản bằng mật khẩu, mật khẩu được mã hóa một chiều trước khi lưu. Không ai, kể cả Bslide, đọc lại được mật khẩu gốc.</li>
+      <li><b>Đơn hàng:</b> mã đơn, các mẫu bạn mua, số tiền, thời gian, và tên, số Zalo nếu bạn điền ở bước thanh toán.</li>
+      <li><b>Thanh toán:</b> khi bạn chuyển khoản, ngân hàng báo về số tiền và nội dung chuyển khoản để đối chiếu đơn. Bslide không nhận và không lưu số thẻ hay mật khẩu ngân hàng của bạn.</li>
+      <li><b>Phiên đăng nhập:</b> một cookie để bạn không phải đăng nhập lại mỗi lần vào web.</li>
+      <li><b>Thống kê truy cập:</b> chỉ đếm số lượt (ví dụ số lượt xem một mẫu, từ khóa được tìm), không lưu địa chỉ IP, email hay mã nhận diện của bạn trong thống kê.</li>
+    </ul>
+
+    <h2>Đăng nhập bằng Google hoặc Facebook</h2>
+    <p>Khi bạn chọn "Tiếp tục với Google" hoặc "Tiếp tục với Facebook", Bslide chỉ xin <b>email và tên</b> của bạn. Chúng mình không đăng bài, không đọc danh sách bạn bè, tin nhắn hay bất kỳ dữ liệu nào khác. Email dùng để gắn với các mẫu bạn đã mua.</p>
+
+    <h2>Chúng mình dùng thông tin để làm gì</h2>
+    <ul>
+      <li>Đăng nhập, gửi mã xác nhận và thông báo đơn hàng qua email.</li>
+      <li>Xác nhận thanh toán và mở quyền tải mẫu bạn đã mua.</li>
+      <li>Hỗ trợ khi bạn liên hệ về đơn hàng.</li>
+      <li>Biết mẫu nào được quan tâm để làm thêm mẫu phù hợp.</li>
+    </ul>
+    <p>Bslide không bán hay cho thuê thông tin của bạn.</p>
+
+    <h2>Dịch vụ bên ngoài Bslide dùng</h2>
+    <ul>
+      <li><b>Cloudflare:</b> chạy web và lưu dữ liệu.</li>
+      <li><b>Resend:</b> gửi email mã đăng nhập và thông báo đơn hàng.</li>
+      <li><b>SePay:</b> báo giao dịch chuyển khoản vào tài khoản Bslide để xác nhận đơn.</li>
+      <li><b>Google, Facebook:</b> chỉ khi bạn chọn đăng nhập bằng hai cách này.</li>
+    </ul>
+
+    <h2 id="xoa-du-lieu">Xem, sửa hoặc xóa dữ liệu của bạn</h2>
+    <p>Bạn có thể yêu cầu xem, sửa hoặc xóa tài khoản và dữ liệu của mình bất cứ lúc nào.</p>
+    <div class="box"><p>Nhắn Zalo <a href="https://zalo.me/0773446986">0773 446 986</a>, ghi "Xóa tài khoản Bslide" kèm email bạn đã dùng. Chúng mình xác nhận qua email đó rồi xóa tài khoản và thông tin đăng nhập. Sau khi xóa, bạn không tải lại được các mẫu đã mua bằng tài khoản này.</p></div>
+    <p>Nếu bạn đã đăng nhập bằng Facebook, bạn cũng có thể gỡ Bslide trong phần Cài đặt Facebook, mục "Ứng dụng và trang web".</p>
+
+    <h2>Liên hệ</h2>
+    <p>Mọi câu hỏi về chính sách này, bạn nhắn Bslide qua Zalo <a href="https://zalo.me/0773446986">0773 446 986</a>.</p>
+
+    <p class="meta">Cập nhật ngày 11/12/2026. Khi thay đổi cách lưu dữ liệu, Bslide sẽ cập nhật trang này.</p>
+  </article>
+  <a class="back" href="./">Về trang chủ Bslide</a>
+</main>
+</body>
+</html>
